@@ -1,0 +1,126 @@
+:root {
+  --primary: #740001;
+  --gold: #d3a625;
+  --bg: #f4efe6;
+  --surface: #ffffff;
+  --text: #2b2118;
+  --muted: #7a6c5d;
+  --border: #d9cfc0;
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+.app {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+}
+
+.app-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.app-header h1 {
+  margin: 0;
+  color: var(--primary);
+  font-size: clamp(1.5rem, 4vw, 2.2rem);
+}
+
+.search-button {
+  padding: 0.8rem 2rem;
+  font: inherit;
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #fff;
+  background: var(--primary);
+  border: 2px solid var(--gold);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.search-button:hover:not(:disabled),
+.search-button:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(116, 0, 1, 0.4);
+  outline: none;
+}
+
+.search-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.language-select select {
+  padding: 0.4rem 0.6rem;
+  font: inherit;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+}
+
+.status-area {
+  min-height: 2rem;
+  text-align: center;
+}
+
+.loading {
+  margin: 0.5rem 0;
+  color: var(--muted);
+  font-style: italic;
+}
+
+.error {
+  margin: 0.5rem auto;
+  max-width: 600px;
+  padding: 0.75rem 1rem;
+  color: #7a1010;
+  background: #fde8e8;
+  border: 1px solid #e6b3b3;
+  border-radius: 8px;
+}
+
+.content {
+  display: grid;
+  grid-template-columns: minmax(260px, 1fr) minmax(0, 1.6fr);
+  gap: 1.5rem;
+  align-items: start;
+  margin-top: 1rem;
+}
+
+.hint {
+  margin: 0;
+  padding: 1rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+@media (max-width: 760px) {
+  .content {
+    grid-template-columns: 1fr;
+  }
+}
